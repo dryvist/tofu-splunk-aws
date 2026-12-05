@@ -19,7 +19,7 @@ terraform {
   required_providers {
     criblio = {
       source                = "criblio/criblio"
-      version               = "1.25.139"
+      version               = "1.25.150"
       configuration_aliases = [criblio.onprem, criblio.cloud]
     }
   }

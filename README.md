@@ -114,8 +114,8 @@ Estimated on-demand pricing in `us-east-2` for continuous **24/7 operation**:
 Clone the repository and create your local `terraform.tfvars`:
 
 ```bash
-git clone https://github.com/dryvist/tofu-splunk-aws.git
-cd tofu-splunk-aws
+git clone https://github.com/jpe-opentofu/tf-splunk-aws.git
+cd tf-splunk-aws
 
 # Copy the local template
 cp terraform.tfvars.example terraform.tfvars

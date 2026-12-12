@@ -58,11 +58,11 @@ run "enabled_reuses_existing_provider" {
     enable_github_summon     = true
     environment              = "dev"
     github_repository        = "example-org/example-repo"
-    github_oidc_provider_arn = "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+    github_oidc_provider_arn = "existing-github-oidc-provider"
   }
 
   assert {
-    condition     = output.oidc_provider_arn == "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"
+    condition     = output.oidc_provider_arn == "existing-github-oidc-provider"
     error_message = "A given provider ARN must be reused, not replaced by a new provider."
   }
 

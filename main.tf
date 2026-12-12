@@ -239,17 +239,6 @@ module "cribl" {
   cribl_web_port              = var.cribl_web_port
 }
 
-# Cost guardrail: a scheduled stop of every Project-tagged instance via the
-# AWS-StopEC2Instance runbook. A daily schedule caps runtime at under 24 hours.
-module "lifecycle" {
-  source = "./modules/lifecycle"
-
-  environment              = var.environment
-  project_tag              = var.project_tag
-  enable_auto_stop         = var.enable_auto_stop
-  stop_schedule_expression = var.stop_schedule_expression
-}
-
 # GitHub Actions OIDC role so authorized repository users can start/stop the
 # environment ("summon") with zero AWS credentials of their own.
 module "summon" {

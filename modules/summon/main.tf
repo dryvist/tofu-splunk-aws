@@ -30,6 +30,10 @@ locals {
     Project     = var.project_tag
     ManagedBy   = "opentofu"
   }
+
+  # Reuse an existing OIDC provider when given; otherwise the one created below.
+  # Null when the module is disabled (nothing references it then).
+  oidc_provider_arn = var.enable_github_summon ? coalesce(var.github_oidc_provider_arn, module.oidc_provider.arn) : null
 }
 
 # GitHub Actions OIDC identity provider. An AWS account can hold only one
@@ -45,8 +49,9 @@ module "oidc_provider" {
 }
 
 # Role assumed by the summon workflow. Trust is scoped to workflow runs on the
-# configured branch of the configured repository. The community module names
-# the account's GitHub provider directly, so a reused provider needs no ARN here.
+# configured branch of the configured repository, and allows only
+# AssumeRoleWithWebIdentity (the community GitHub preset also allows
+# sts:TagSession, so the statement is written out here instead).
 module "role" {
   source  = "terraform-aws-modules/iam/aws//modules/iam-role"
   version = "~> 6.12"
@@ -55,8 +60,27 @@ module "role" {
   name            = "${var.environment}-${var.project_tag}-summon"
   use_name_prefix = false
 
-  enable_github_oidc = true
-  oidc_subjects      = ["repo:${var.github_repository}:ref:refs/heads/${var.github_branch}"]
+  trust_policy_permissions = {
+    GithubOidcAuth = {
+      actions = ["sts:AssumeRoleWithWebIdentity"]
+      principals = [{
+        type        = "Federated"
+        identifiers = [local.oidc_provider_arn]
+      }]
+      condition = [
+        {
+          test     = "StringEquals"
+          variable = "token.actions.githubusercontent.com:aud"
+          values   = ["sts.amazonaws.com"]
+        },
+        {
+          test     = "StringLike"
+          variable = "token.actions.githubusercontent.com:sub"
+          values   = ["repo:${var.github_repository}:ref:refs/heads/${var.github_branch}"]
+        },
+      ]
+    }
+  }
 
   create_inline_policy = true
   inline_policy_permissions = {
@@ -77,7 +101,4 @@ module "role" {
   }
 
   tags = local.common_tags
-
-  # IAM rejects a trust policy naming a federated provider that does not exist yet.
-  depends_on = [module.oidc_provider]
 }

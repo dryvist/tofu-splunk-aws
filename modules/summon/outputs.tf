@@ -8,5 +8,5 @@ output "summon_role_arn" {
 
 output "oidc_provider_arn" {
   description = "ARN of the GitHub OIDC provider in use (created or reused)."
-  value       = var.enable_github_summon ? coalesce(var.github_oidc_provider_arn, module.oidc_provider.arn) : null
+  value       = local.oidc_provider_arn
 }

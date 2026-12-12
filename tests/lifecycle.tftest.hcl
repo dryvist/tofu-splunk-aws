@@ -145,3 +145,15 @@ run "custom_schedule_expression_plan_succeeds" {
     stop_schedule_expression = "rate(12 hours)"
   }
 }
+
+# --- An expression that is neither cron(...) nor rate(...) is rejected ---
+
+run "invalid_schedule_expression_is_rejected" {
+  command = plan
+
+  variables {
+    stop_schedule_expression = "every night"
+  }
+
+  expect_failures = [var.stop_schedule_expression]
+}

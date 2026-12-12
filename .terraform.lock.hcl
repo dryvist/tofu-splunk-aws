@@ -25,6 +25,7 @@ provider "registry.opentofu.org/criblio/criblio" {
     "zh:2bf1f5672b080ca168e8d9d2f598ce1882058d905adde668e5ccbddc7fa2bf8f",
     "zh:3780ed71b4630ceb788dc2b5d338df14226435d796f45844985699c4c034c4ba",
     "zh:4b185c3b43c6fd013e853c13627f5c6630601a3850c78334a62bb5c0d512931c",
+    "zh:890df766e9b839623b1f0437355032a3c006226a6c200cd911e15ee1a9014e9f",
     "zh:9d2349d892de28bec8d9dfa9821a7c61894c6a79093431633933a8b4fc568bb7",
     "zh:a92895c39bd7333e9da09cd1996589eebdac728e80b8c17b883437cc7f490646",
     "zh:c17c672e29d77bf89ed3ffd3d07d9339ee5edc87d93c58d3009bfb96a22f7993",
@@ -36,7 +37,7 @@ provider "registry.opentofu.org/criblio/criblio" {
 
 provider "registry.opentofu.org/hashicorp/aws" {
   version     = "6.75.0"
-  constraints = "~> 6.0"
+  constraints = "~> 6.0, >= 6.28.0"
   hashes = [
     "h1:3vnQJnc9bdykPUQSp9bS2IlGVsFVwL0+d8Kl9Htcmdg=",
     "h1:4z9ZSZzj98Bl55xN+wBo86dg43z+fExMbXw2ixe7E5U=",
@@ -147,7 +148,7 @@ provider "registry.opentofu.org/hashicorp/random" {
 
 provider "registry.opentofu.org/hashicorp/tls" {
   version     = "4.4.2"
-  constraints = "~> 4.0"
+  constraints = ">= 3.0.0, ~> 4.0"
   hashes = [
     "h1:/0R7Uyu41ciLBEjQbur6JfcshYskonUbv1CKZil39zE=",
     "h1:58EKvuJXRumlEHY3XvlOe2CL+GArtDRwh8vC/fGhGzo=",

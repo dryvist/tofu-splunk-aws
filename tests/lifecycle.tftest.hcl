@@ -79,7 +79,7 @@ override_module {
 override_resource {
   target = aws_iam_role.auto_stop
   values = {
-    arn = "arn:aws:iam::123456789012:role/dev-splunk-aws-auto-stop"
+    arn = "arn:aws:iam::123456789012:role/mock-auto-stop-role"
   }
 }
 

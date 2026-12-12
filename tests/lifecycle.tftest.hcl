@@ -1,4 +1,4 @@
-# Tests for the auto-stop lifecycle guardrail (modules/lifecycle)
+# Tests for the auto-stop lifecycle guardrail (auto-stop.tf)
 #
 # Verifies that the enable_auto_stop flag and stop_schedule_expression variable have
 # correct defaults, and that the root module plans successfully with the guardrail
@@ -74,14 +74,12 @@ override_module {
   }
 }
 
-# Override the lifecycle module so the root plan resolves without evaluating its
-# scheduler resource: the mock AWS provider yields a non-ARN string that the
-# aws_scheduler_schedule "role_arn" attribute rejects at plan time. Consistent with
-# the other child-module overrides above; the real role ARN is produced at apply.
-override_module {
-  target = module.lifecycle
-  outputs = {
-    auto_stop_schedule_name = "dev-splunk-aws-auto-stop"
+# The mock AWS provider yields a non-ARN role ARN that the aws_scheduler_schedule
+# target rejects at plan time, so the role's ARN is overridden with a valid one.
+override_resource {
+  target = aws_iam_role.auto_stop
+  values = {
+    arn = "arn:aws:iam::123456789012:role/dev-splunk-aws-auto-stop"
   }
 }
 

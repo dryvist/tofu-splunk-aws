@@ -1,39 +1,13 @@
-# Lifecycle module — stops the stack on a schedule.
-#
-# An EventBridge Scheduler invokes the AWS-owned AWS-StopEC2Instance SSM
-# runbook on stop_schedule_expression (default nightly), targeting every
-# instance tagged Project = var.project_tag. Tag-driven and fully AWS-native —
-# no Lambda, no custom code — so it covers all instances in the stack (Splunk,
-# Cribl Stream, Cribl Edge, NAT) and any future ones, however they were started.
-#
-# All resources are gated on var.enable_auto_stop.
-
-terraform {
-  required_version = ">= 1.6"
-  required_providers {
-    aws = {
-      source  = "hashicorp/aws"
-      version = "~> 6.0"
-    }
-  }
-}
-
-locals {
-  enabled = var.enable_auto_stop ? 1 : 0
-
-  common_tags = {
-    Environment = var.environment
-    Project     = var.project_tag
-    ManagedBy   = "opentofu"
-  }
-}
+# Scheduled stop: an EventBridge Scheduler schedule invokes the AWS-owned
+# AWS-StopEC2Instance SSM runbook on stop_schedule_expression, targeting every
+# instance tagged Project = var.project_tag. Gated on var.enable_auto_stop.
 
 # Execution role assumed by EventBridge Scheduler. The schedule starts the
 # automation without an AutomationAssumeRole, so the runbook runs under this
 # same role — it therefore carries both StartAutomationExecution and the ec2
 # stop/describe permissions, and no separate automation role is needed.
 resource "aws_iam_role" "auto_stop" {
-  count = local.enabled
+  count = var.enable_auto_stop ? 1 : 0
   name  = "${var.environment}-${var.project_tag}-auto-stop"
 
   assume_role_policy = jsonencode({
@@ -45,11 +19,15 @@ resource "aws_iam_role" "auto_stop" {
     }]
   })
 
-  tags = local.common_tags
+  tags = {
+    Environment = var.environment
+    Project     = var.project_tag
+    ManagedBy   = "opentofu"
+  }
 }
 
 resource "aws_iam_role_policy" "auto_stop" {
-  count = local.enabled
+  count = var.enable_auto_stop ? 1 : 0
   name  = "${var.environment}-${var.project_tag}-auto-stop"
   role  = aws_iam_role.auto_stop[0].id
 
@@ -83,7 +61,7 @@ resource "aws_iam_role_policy" "auto_stop" {
 }
 
 resource "aws_scheduler_schedule" "auto_stop" {
-  count       = local.enabled
+  count       = var.enable_auto_stop ? 1 : 0
   name        = "${var.environment}-${var.project_tag}-auto-stop"
   description = "Stop Project=${var.project_tag} instances on schedule: ${var.stop_schedule_expression}"
 
@@ -106,4 +84,19 @@ resource "aws_scheduler_schedule" "auto_stop" {
       Targets             = [{ Key = "tag:Project", Values = [var.project_tag] }]
     })
   }
+}
+
+moved {
+  from = module.lifecycle.aws_iam_role.auto_stop
+  to   = aws_iam_role.auto_stop
+}
+
+moved {
+  from = module.lifecycle.aws_iam_role_policy.auto_stop
+  to   = aws_iam_role_policy.auto_stop
+}
+
+moved {
+  from = module.lifecycle.aws_scheduler_schedule.auto_stop
+  to   = aws_scheduler_schedule.auto_stop
 }

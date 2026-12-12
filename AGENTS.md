@@ -24,8 +24,6 @@ ROOT MODULE (repo root)
   modules/splunk     -> Splunk Enterprise (t3a.small x86, optional)
   modules/cribl      -> Cribl Stream (Linux) + Cribl Edge (Windows) (optional)
   modules/cribl-config -> Declarative Cribl objects (criblio provider, optional)
-  modules/lifecycle  -> Scheduled stop of Project-tagged instances via the
-                        AWS-StopEC2Instance runbook (EventBridge Scheduler)
   modules/summon     -> GitHub Actions OIDC role for credential-less
                         start/stop
 

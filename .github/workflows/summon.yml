@@ -8,7 +8,7 @@
 #   AWS_REGION   (default us-east-2)
 #   PROJECT_TAG  (default splunk-aws)
 #
-# The scheduled stop (modules/lifecycle) stops the stack on its schedule
+# The scheduled stop (auto-stop.tf) stops the stack on its schedule
 # regardless of how it was started.
 
 name: Summon environment

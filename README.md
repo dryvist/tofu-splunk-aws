@@ -279,7 +279,7 @@ tofu test -no-color
 ```
 
 Pull requests run `tofu fmt`, `validate`, TFLint and `tofu test` in the org CI gate
-(`.github/workflows/ci-gate.yml`) and `.github/workflows/tofu-ci.yml`.
+(`.github/workflows/ci-gate.yml`); `.github/workflows/tofu-ci.yml` runs an advisory Trivy scan.
 
 ---
 

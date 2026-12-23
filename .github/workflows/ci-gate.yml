@@ -3,8 +3,7 @@
 # Delegates markdown lint (and the other standard checks) to the org
 # orchestrator `JacobPEvans/.github/.github/workflows/_ci-gate.yml@<40-hex commit SHA> # vX.Y.Z`. Replaces
 # the old standalone `markdown-lint.yml`, which the org gate now covers.
-# OpenTofu-specific checks stay in the bespoke `tofu-ci.yml` (not covered by
-# the org gate).
+# `tofu-ci.yml` keeps the advisory Trivy scan.
 
 name: CI Gate
 
@@ -35,7 +34,7 @@ jobs:
     uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
     with:
       profile: tofu
-      tofu_ci: true
+      tofu_test: true
       filters: |
         markdown:
           - '**.md'

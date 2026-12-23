@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/dryvist/tofu-splunk-aws/compare/v2.2.0...v2.3.0) (2026-12-23)
+
+
+### Features
+
+* **ci:** run the OpenTofu tests with the shared workflow ([#326](https://github.com/dryvist/tofu-splunk-aws/issues/326)) ([3d84f47](https://github.com/dryvist/tofu-splunk-aws/commit/3d84f47ea548d662722ecbc51ba519e0c166d2b7))
+
 ## [2.2.0](https://github.com/dryvist/tofu-splunk-aws/compare/v2.1.2...v2.2.0) (2026-11-14)
 
 

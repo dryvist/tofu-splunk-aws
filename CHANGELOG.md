@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.0](https://github.com/dryvist/tofu-splunk-aws/compare/v2.3.0...v2.4.0) (2026-12-24)
+
+
+### Features
+
+* **ci:** remove the unused agent jobs ([#328](https://github.com/dryvist/tofu-splunk-aws/issues/328)) ([5bb7458](https://github.com/dryvist/tofu-splunk-aws/commit/5bb7458c5d97b227f3dd17df96658767646224e0))
+
 ## [2.3.0](https://github.com/dryvist/tofu-splunk-aws/compare/v2.2.0...v2.3.0) (2026-12-23)
 
 

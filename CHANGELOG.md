@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.0](https://github.com/dryvist/tofu-splunk-aws/compare/v2.4.0...v2.5.0) (2026-12-24)
+
+
+### Features
+
+* **ci:** call the shared agent workflows at v4 ([#330](https://github.com/dryvist/tofu-splunk-aws/issues/330)) ([425683c](https://github.com/dryvist/tofu-splunk-aws/commit/425683c524b5a61c4b3613f1871018173bea8938))
+
 ## [2.4.0](https://github.com/dryvist/tofu-splunk-aws/compare/v2.3.0...v2.4.0) (2026-12-24)
 
 
